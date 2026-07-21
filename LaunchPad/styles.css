@@ -1,0 +1,607 @@
+/* ============================================================
+   LAUNCHPAD — Ecommerce Design System
+   Fonts: Playfair Display (serif) | Lato (sans)
+   Palette: Monochrome (Black + White + Gray)
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ===== BACKGROUND UTILITIES ===== */
+.bg-cream {
+  background-color: #FFFFFF;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ===== FOCUS ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ===== SCROLL PROGRESS BAR ===== */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #000000, #6B7280, #D1D5DB);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== HEADER SCROLL STATE ===== */
+.header {
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ===== DOT GRID PATTERNS ===== */
+.bg-dots {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dots-white {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ===== MOBILE NAV ===== */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.hamburger:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(3px, 4px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(3px, -4px);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu.open {
+  display: block;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.feature-card,
+.step-card,
+.pricing-card,
+.stat-item,
+.testimonial-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.feature-card.visible,
+.step-card.visible,
+.pricing-card.visible,
+.stat-item.visible,
+.testimonial-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger */
+.feature-card:nth-child(1) { transition-delay: 0.03s; }
+.feature-card:nth-child(2) { transition-delay: 0.08s; }
+.feature-card:nth-child(3) { transition-delay: 0.13s; }
+.feature-card:nth-child(4) { transition-delay: 0.18s; }
+.feature-card:nth-child(5) { transition-delay: 0.23s; }
+.feature-card:nth-child(6) { transition-delay: 0.28s; }
+
+.step-card:nth-child(1) { transition-delay: 0.05s; }
+.step-card:nth-child(2) { transition-delay: 0.15s; }
+.step-card:nth-child(3) { transition-delay: 0.25s; }
+
+.pricing-card:nth-child(1) { transition-delay: 0.05s; }
+.pricing-card:nth-child(2) { transition-delay: 0.15s; }
+.pricing-card:nth-child(3) { transition-delay: 0.25s; }
+
+.stat-item:nth-child(1) { transition-delay: 0.05s; }
+.stat-item:nth-child(2) { transition-delay: 0.12s; }
+.stat-item:nth-child(3) { transition-delay: 0.19s; }
+.stat-item:nth-child(4) { transition-delay: 0.26s; }
+
+.testimonial-card:nth-child(1) { transition-delay: 0.03s; }
+.testimonial-card:nth-child(2) { transition-delay: 0.10s; }
+.testimonial-card:nth-child(3) { transition-delay: 0.17s; }
+
+/* ===== HERO STAGGER ===== */
+.hero-el {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.hero-el.visible {
+  animation: heroFadeUp 0.6s ease-out forwards;
+}
+
+.hero-el:nth-child(1) { animation-delay: 0.05s; }
+.hero-el:nth-child(2) { animation-delay: 0.15s; }
+.hero-el:nth-child(3) { animation-delay: 0.25s; }
+.hero-el:nth-child(4) { animation-delay: 0.35s; }
+.hero-el:nth-child(5) { animation-delay: 0.45s; }
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== COUNTER ===== */
+.counter-value {
+  display: inline-block;
+}
+
+/* ===== STEP NUMBER STYLING ===== */
+.step-number {
+  letter-spacing: 0.1em;
+}
+
+/* ===== FORM FEEDBACK ===== */
+.form-feedback.success {
+  color: #000000;
+}
+
+.form-feedback.error {
+  color: #dc2626;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background-color: #000000;
+  color: white;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* ============================================================
+   NAV LINK UNDERLINE ANIMATION
+   ============================================================ */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #000000;
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================================
+   LOGO MARQUEE
+   ============================================================ */
+.logo-marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.logo-marquee {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .logo-marquee {
+    gap: 5rem;
+    animation: marqueeScroll 40s linear infinite;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-marquee-wrapper:hover .logo-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation: none;
+    transform: none !important;
+  }
+  .logo-marquee-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ============================================================
+   PRICING TOGGLE
+   ============================================================ */
+#pricingToggle[aria-checked="true"] {
+  background-color: #000000;
+}
+
+#pricingToggle[aria-checked="true"] #toggleKnob {
+  transform: translateX(28px);
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-item details[open] .faq-answer {
+  animation: faqSlideDown 0.3s ease-out;
+}
+
+@keyframes faqSlideDown {
+  0% { opacity: 0; max-height: 0; }
+  100% { opacity: 1; max-height: 300px; }
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* ============================================================
+   STICKY MOBILE CTA
+   ============================================================ */
+.sticky-mobile-cta {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticky-mobile-cta.visible {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .sticky-mobile-cta {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   REVEAL SYSTEM (for section labels + headings)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1) !important;
+}
+
+.reveal.from-bottom { transform: translateY(30px); }
+.reveal.from-top { transform: translateY(-30px); }
+.reveal.from-left { transform: translateX(-30px); }
+.reveal.from-right { transform: translateX(30px); }
+
+/* Stagger */
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.12s; }
+.stagger-3 { transition-delay: 0.20s; }
+.stagger-4 { transition-delay: 0.28s; }
+.stagger-5 { transition-delay: 0.36s; }
+.stagger-6 { transition-delay: 0.44s; }
+
+/* ============================================================
+   FEATURE CONNECTOR ANNOTATIONS (ecommerce design system)
+   ============================================================ */
+.feature-annotation {
+  position: relative;
+}
+
+.annotation-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.annotation-left {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.annotation-line {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.annotation-right .annotation-line.line-right {
+  right: calc(100% + 4px);
+}
+
+.annotation-left .annotation-line.line-left {
+  left: calc(100% + 4px);
+}
+
+/* Dot grid pattern */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Central anchor pulse */
+@keyframes anchorPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+.feature-card:hover .absolute.w-16.h-16 {
+  animation: anchorPulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   SLOW PULSE ANIMATION
+   ============================================================ */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.stagger-1.animate-pulse-slow { animation-delay: 0.5s; }
+.stagger-2.animate-pulse-slow { animation-delay: 1s; }
+
+/* ============================================================
+   CLEAN DEVICE MOCKUP (MacBook Pro Frame)
+   ============================================================ */
+/* Screen inner shadow for depth */
+.mockup-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+/* Subtle screen reflection */
+.mockup-screen {
+  position: relative;
+}
+
+.mockup-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+  border-radius: inherit;
+}
+
+/* Clean image base (prevents flickering / layout shifts) */
+.clean-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Image loading placeholder (mild shimmer) */
+@keyframes imageShimmer {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.4; }
+}
+
+.clean-image.loading {
+  animation: imageShimmer 1.5s ease-in-out infinite;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+}
+
+/* ============================================================
+   INTEGRATIONS CARDS
+   ============================================================ */
+.integration-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.integration-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.integration-card:nth-child(1) { transition-delay: 0.02s; }
+.integration-card:nth-child(2) { transition-delay: 0.06s; }
+.integration-card:nth-child(3) { transition-delay: 0.10s; }
+.integration-card:nth-child(4) { transition-delay: 0.14s; }
+.integration-card:nth-child(5) { transition-delay: 0.18s; }
+.integration-card:nth-child(6) { transition-delay: 0.22s; }
+
+/* ============================================================
+   COMPARISON TABLE
+   ============================================================ */
+.comparison-table-wrapper {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.comparison-table-wrapper th:first-child {
+  border-top-left-radius: 16px;
+}
+
+.comparison-table-wrapper th:last-child {
+  border-top-right-radius: 16px;
+}
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.newsletter-feedback {
+  transition: opacity 0.3s ease;
+}
+
+/* ============================================================
+   DECORATIVE DECOMPRESSION
+   ============================================================ */
+/* Optional: smooth out card hover transitions globally */
+.rounded-2xl,
+.rounded-3xl {
+  transition: box-shadow 0.3s ease;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .feature-card,
+  .step-card,
+  .pricing-card,
+  .stat-item,
+  .testimonial-card,
+  .integration-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-el {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .header.scrolled {
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+}
